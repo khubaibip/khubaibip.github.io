@@ -61,7 +61,7 @@ small { color:var(--muted); font-size:.85rem; margin-left:8px; }
 .photos { display:grid; gap:20px; }
 figure { position:relative; isolation:isolate; overflow:hidden; min-height:340px; display:flex; align-items:flex-end; border:1px solid var(--line); }
 figure::before { content:""; position:absolute; inset:0; z-index:-1; background:center/cover no-repeat; transition:transform .6s; }
-.mountain::before { background-image:url("mountain.png"), url("mountain.jpg"); }
+.mountain::before { background-image:url("mountain.jpeg"); }
 .muaythai::before { background-image:url("MA.png"), url("MA.jpg"); }
 figure:hover::before, figure:focus::before { transform:scale(1.07); }
 figcaption { width:100%; padding:20px; background:#000c; color:#fff; }

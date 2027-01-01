@@ -1,0 +1,29 @@
+/* Projects: quiet and elegant, using the site's own colours and type */
+#project-list { counter-reset:stop; }
+#projects .project { counter-increment:stop; gap:32px; margin:0 0 88px; padding:0 0 88px; border:0; position:relative; }
+/* hairline that fades at both ends, with one small summit mark */
+#projects .project::before { content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:linear-gradient(90deg,#0000,var(--green),#0000); opacity:.5; }
+#projects .project::after { content:""; position:absolute; left:calc(50% - 8px); bottom:0; width:16px; height:9px; background:var(--green); clip-path:polygon(50% 0,100% 100%,0 100%); }
+#projects .project:last-child { margin-bottom:0; padding-bottom:16px; }
+#projects .project:last-child::before, #projects .project:last-child::after { display:none; }
+/* slim frames in place of heavy device borders */
+#projects .device .thumb { border:1px solid var(--line); border-radius:10px; box-shadow:0 24px 48px -28px #000c; background:#06110d; }
+#projects .device .phone { border:4px solid #151a18; border-radius:20px; }
+#projects .project:hover .thumb { border-color:var(--green); }
+#projects .project:hover .thumb > * { transform:scale(1.03); }
+#projects .info { width:min(100%,480px); margin:0; padding:0; background:none; border:0; }
+#projects .info h3 { font-size:clamp(1.8rem,4vw,2.5rem); margin-bottom:8px; }
+#projects .info h3::before { content:"Stop " counter(stop); display:block; font:1.9rem "Pinyon Script",cursive; color:var(--green); margin-bottom:2px; }
+#projects .info p { line-height:1.75; }
+#projects .info .meta { color:var(--green); }
+#projects .info .actions { margin-top:24px; }
+/* night mountain, for a project without a screenshot */
+#projects .demo .thumb { background:radial-gradient(circle at 76% 24%,#e8fff5 0 4%,#34d39933 4.5%,#0000 16%),linear-gradient(#020806,#0b2a20); }
+#projects .demo .thumb::before { content:""; position:absolute; inset:48% 0 0; background:linear-gradient(#14533c,#03110c); clip-path:polygon(0 70%,20% 32%,32% 54%,54% 0,72% 50%,84% 34%,100% 66%,100% 100%,0 100%); }
+#projects .demo .thumb span { position:relative; padding:0 8px; text-align:center; color:#fff; font:clamp(2.4rem,6vw,3.8rem) "Pinyon Script",cursive; }
+#projects .demo .phone span { font-size:1.4rem; }
+#projects .demo .device > .thumb:first-child::after { content:"Demo only"; position:absolute; top:14px; left:14px; padding:4px 14px; border:1px solid #34d39999; border-radius:99px; background:#000a; color:#fff; font-size:.85rem; }
+@media (min-width:700px) {
+  #projects .project { grid-template-columns:1.4fr 1fr; align-items:center; gap:56px; }
+  #projects .project:nth-child(even) .device { order:2; }
+}
